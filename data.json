@@ -1,0 +1,2059 @@
+{
+  "phase": "active",
+  "teams": {
+    "A1": {
+      "id": 0,
+      "name_zh": "深圳子空间机器人有限公司",
+      "name_en": "Shenzhen Subspace Robotics",
+      "robot": "Neme H0"
+    },
+    "A2": {
+      "id": 4,
+      "name_zh": "杭州中领未来科技有限公司",
+      "name_en": "Hangzhou Zhongling Future Technology",
+      "robot": "Unitree G1-edu2"
+    },
+    "A3": {
+      "id": 2,
+      "name_zh": "中移（杭州）信息技术有限公司",
+      "name_en": "China Mobile (Hangzhou) Information Technology",
+      "robot": "CM-H2-A"
+    },
+    "A4": {
+      "id": 3,
+      "name_zh": "杭州千寻机器人有限公司",
+      "name_en": "Hangzhou Qianxun Robotics",
+      "robot": "Unitree R1"
+    },
+    "B1": {
+      "id": 1,
+      "name_zh": "天树探界（北京）科技有限公司",
+      "name_en": "Tianshutanjie (Beijing)",
+      "robot": "Booster K1"
+    },
+    "B2": {
+      "id": 6,
+      "name_zh": "北京云泽智汇科技有限公司",
+      "name_en": "Beijing Yunze Zhihui Science & Technology",
+      "robot": "Booster K1"
+    },
+    "B3": {
+      "id": 5,
+      "name_zh": "海南中启具身科技有限公司",
+      "name_en": "Hainan Zhongqi Embodied Technology",
+      "robot": "Agibot Lingxi X2"
+    },
+    "B4": {
+      "id": 7,
+      "name_zh": "杭州星枢智能机器人有限公司",
+      "name_en": "Hangzhou Star Pivot Intelligent Robotics",
+      "robot": "Noetix E1"
+    }
+  },
+  "team_pool": [
+    {
+      "id": 0,
+      "name_zh": "深圳子空间机器人有限公司",
+      "name_en": "Shenzhen Subspace Robotics",
+      "robot": "Neme H0"
+    },
+    {
+      "id": 1,
+      "name_zh": "天树探界（北京）科技有限公司",
+      "name_en": "Tianshutanjie (Beijing)",
+      "robot": "Booster K1"
+    },
+    {
+      "id": 2,
+      "name_zh": "中移（杭州）信息技术有限公司",
+      "name_en": "China Mobile (Hangzhou) Information Technology",
+      "robot": "CM-H2-A"
+    },
+    {
+      "id": 3,
+      "name_zh": "杭州千寻机器人有限公司",
+      "name_en": "Hangzhou Qianxun Robotics",
+      "robot": "Unitree R1"
+    },
+    {
+      "id": 4,
+      "name_zh": "杭州中领未来科技有限公司",
+      "name_en": "Hangzhou Zhongling Future Technology",
+      "robot": "Unitree G1-edu2"
+    },
+    {
+      "id": 5,
+      "name_zh": "海南中启具身科技有限公司",
+      "name_en": "Hainan Zhongqi Embodied Technology",
+      "robot": "Agibot Lingxi X2"
+    },
+    {
+      "id": 6,
+      "name_zh": "北京云泽智汇科技有限公司",
+      "name_en": "Beijing Yunze Zhihui Science & Technology",
+      "robot": "Booster K1"
+    },
+    {
+      "id": 7,
+      "name_zh": "杭州星枢智能机器人有限公司",
+      "name_en": "Hangzhou Star Pivot Intelligent Robotics",
+      "robot": "Noetix E1"
+    }
+  ],
+  "matches": [
+    {
+      "id": "G01",
+      "stage": "group",
+      "group": "A",
+      "home": "A1",
+      "away": "A3",
+      "time": "14:10",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T13:51:56.666200"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T13:51:58.737285"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T13:52:00.585165"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T13:52:02.721441"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T13:52:04.433553"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T13:52:06.218002"
+        }
+      ],
+      "result": {
+        "winner": "A3",
+        "loser": "A1",
+        "home_score": 0,
+        "away_score": 3,
+        "method": "early_finish",
+        "home_on_target": 0,
+        "away_on_target": 3
+      }
+    },
+    {
+      "id": "G02",
+      "stage": "group",
+      "group": "B",
+      "home": "B1",
+      "away": "B3",
+      "time": "14:25",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:02:44.945287"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:05:11.360226"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:06:37.252323"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:09:58.812319"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:11:24.196425"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:13:54.849852"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:15:20.303141"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:16:57.904865"
+        }
+      ],
+      "result": {
+        "winner": "B3",
+        "loser": "B1",
+        "home_score": 2,
+        "away_score": 4,
+        "method": "early_finish",
+        "home_on_target": 2,
+        "away_on_target": 4
+      }
+    },
+    {
+      "id": "G03",
+      "stage": "group",
+      "group": "A",
+      "home": "A2",
+      "away": "A4",
+      "time": "14:40",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:23:11.061856"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:23:51.350315"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:25:19.151958"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:25:35.182407"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:26:31.402297"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:27:01.984973"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:28:22.484189"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:29:00.749663"
+        }
+      ],
+      "result": {
+        "winner": "A4",
+        "loser": "A2",
+        "home_score": 0,
+        "away_score": 2,
+        "method": "early_finish",
+        "home_on_target": 0,
+        "away_on_target": 2
+      }
+    },
+    {
+      "id": "G04",
+      "stage": "group",
+      "group": "B",
+      "home": "B2",
+      "away": "B4",
+      "time": "14:55",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:37:11.807348"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:38:22.415471"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:40:01.693396"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:41:00.561258"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:42:16.218491"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:42:30.494103"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:43:20.453198"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:44:00.644764"
+        },
+        {
+          "round": 5,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:44:27.410727"
+        },
+        {
+          "round": 5,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:44:59.507372"
+        }
+      ],
+      "result": {
+        "winner": "B4",
+        "loser": "B2",
+        "home_score": 1,
+        "away_score": 2,
+        "method": "normal",
+        "home_on_target": 1,
+        "away_on_target": 2
+      }
+    },
+    {
+      "id": "G05",
+      "stage": "group",
+      "group": "A",
+      "home": "A1",
+      "away": "A4",
+      "time": "15:10",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:46:29.842578"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:46:33.937293"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:46:38.938300"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:46:45.511807"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:46:50.737508"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:47:03.806642"
+        }
+      ],
+      "result": {
+        "winner": "A4",
+        "loser": "A1",
+        "home_score": 0,
+        "away_score": 3,
+        "method": "early_finish",
+        "home_on_target": 0,
+        "away_on_target": 3
+      }
+    },
+    {
+      "id": "G06",
+      "stage": "group",
+      "group": "B",
+      "home": "B1",
+      "away": "B4",
+      "time": "15:25",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:55:27.581720"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:56:47.123144"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:57:30.933782"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:58:31.782132"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T14:59:23.893558"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:00:34.338214"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:01:32.576277"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:02:20.604224"
+        }
+      ],
+      "result": {
+        "winner": "B1",
+        "loser": "B4",
+        "home_score": 2,
+        "away_score": 0,
+        "method": "early_finish",
+        "home_on_target": 2,
+        "away_on_target": 0
+      }
+    },
+    {
+      "id": "G07",
+      "stage": "group",
+      "group": "A",
+      "home": "A2",
+      "away": "A3",
+      "time": "15:40",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:15:20.226717"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:16:53.067665"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:19:23.464422"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:20:13.321516"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:21:49.178789"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:22:39.615641"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:23:35.845515"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:25:12.751108"
+        },
+        {
+          "round": 5,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:26:32.842428"
+        }
+      ],
+      "result": {
+        "winner": "A3",
+        "loser": "A2",
+        "home_score": 0,
+        "away_score": 1,
+        "method": "early_finish",
+        "home_on_target": 0,
+        "away_on_target": 1
+      }
+    },
+    {
+      "id": "G08",
+      "stage": "group",
+      "group": "B",
+      "home": "B2",
+      "away": "B3",
+      "time": "15:55",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:30:09.825010"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:31:11.503657"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:31:36.620825"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:32:16.293370"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:33:15.573824"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:34:00.242026"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:34:33.538286"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:35:22.872566"
+        }
+      ],
+      "result": {
+        "winner": "B2",
+        "loser": "B3",
+        "home_score": 3,
+        "away_score": 1,
+        "method": "early_finish",
+        "home_on_target": 3,
+        "away_on_target": 1
+      }
+    },
+    {
+      "id": "G09",
+      "stage": "group",
+      "group": "A",
+      "home": "A1",
+      "away": "A2",
+      "time": "16:10",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:37:05.735456"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:37:10.235601"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:37:14.502747"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:37:19.019010"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:37:33.421469"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:37:38.252055"
+        }
+      ],
+      "result": {
+        "winner": "A2",
+        "loser": "A1",
+        "home_score": 0,
+        "away_score": 3,
+        "method": "early_finish",
+        "home_on_target": 0,
+        "away_on_target": 3
+      }
+    },
+    {
+      "id": "G10",
+      "stage": "group",
+      "group": "B",
+      "home": "B1",
+      "away": "B2",
+      "time": "16:25",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:45:35.053615"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:45:39.214287"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:45:58.536697"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:46:37.752146"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:47:58.963126"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:48:31.758045"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:49:34.253489"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:50:02.256340"
+        },
+        {
+          "round": 5,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:50:32.651428"
+        }
+      ],
+      "result": {
+        "winner": "B1",
+        "loser": "B2",
+        "home_score": 3,
+        "away_score": 1,
+        "method": "early_finish",
+        "home_on_target": 3,
+        "away_on_target": 1
+      }
+    },
+    {
+      "id": "G11",
+      "stage": "group",
+      "group": "A",
+      "home": "A3",
+      "away": "A4",
+      "time": "16:40",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:54:09.554479"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:54:42.297140"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:56:30.748986"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:57:14.443997"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:58:24.131038"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T15:58:57.797567"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:00:31.245897"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:00:56.718516"
+        },
+        {
+          "round": 5,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:01:42.712504"
+        },
+        {
+          "round": 5,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:02:19.879083"
+        },
+        {
+          "round": 6,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:03:05.767933"
+        },
+        {
+          "round": 6,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:03:29.414129"
+        },
+        {
+          "round": 7,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": true,
+          "celebration_score": 9,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:04:30.308496"
+        },
+        {
+          "round": 7,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:06:31.428014"
+        }
+      ],
+      "result": {
+        "winner": "A3",
+        "loser": "A4",
+        "home_score": 2,
+        "away_score": 1,
+        "method": "extra",
+        "home_on_target": 2,
+        "away_on_target": 1
+      }
+    },
+    {
+      "id": "G12",
+      "stage": "group",
+      "group": "B",
+      "home": "B3",
+      "away": "B4",
+      "time": "16:55",
+      "date": "6月24日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:14:32.300104"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:15:12.189006"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:15:52.790025"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:16:35.572266"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:17:16.841206"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:18:07.876010"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:19:00.593730"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-24T16:19:40.136997"
+        }
+      ],
+      "result": {
+        "winner": "B4",
+        "loser": "B3",
+        "home_score": 0,
+        "away_score": 3,
+        "method": "early_finish",
+        "home_on_target": 0,
+        "away_on_target": 3
+      }
+    },
+    {
+      "id": "sf1",
+      "stage": "sf1",
+      "group": null,
+      "home": "A3",
+      "away": "B4",
+      "label": "半决赛1 A组第1 vs B组第2",
+      "time": "09:30",
+      "date": "6月25日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T09:58:32.297282"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T09:58:34.932518"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T09:58:48.548658"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T09:59:25.784776"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:00:08.720473"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:00:41.343232"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:01:18.182897"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:01:58.304234"
+        }
+      ],
+      "result": {
+        "winner": "A3",
+        "loser": "B4",
+        "home_score": 2,
+        "away_score": 0,
+        "method": "early_finish",
+        "home_on_target": 2,
+        "away_on_target": 0
+      }
+    },
+    {
+      "id": "sf2",
+      "stage": "sf2",
+      "group": null,
+      "home": "B1",
+      "away": "A4",
+      "label": "半决赛2 B组第1 vs A组第2",
+      "time": "09:45",
+      "date": "6月25日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:15:02.948515"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:15:36.154144"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:16:06.713746"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:16:43.550425"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:16:54.162613"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:17:20.732061"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:17:44.880417"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:18:14.357969"
+        },
+        {
+          "round": 5,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:18:41.251386"
+        },
+        {
+          "round": 5,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:19:28.243081"
+        }
+      ],
+      "result": {
+        "winner": "B1",
+        "loser": "A4",
+        "home_score": 2,
+        "away_score": 1,
+        "method": "normal",
+        "home_on_target": 2,
+        "away_on_target": 1
+      }
+    },
+    {
+      "id": "3rd",
+      "stage": "3rd",
+      "group": null,
+      "home": "B4",
+      "away": "A4",
+      "label": "三四名决赛",
+      "time": "10:15",
+      "date": "6月25日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:32:04.090927"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:32:39.104470"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:33:19.839512"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:33:41.719281"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:34:48.048280"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": true,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:35:09.367872"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:36:11.510765"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:36:31.453495"
+        },
+        {
+          "round": 5,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:37:04.839202"
+        },
+        {
+          "round": 5,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:37:37.137389"
+        }
+      ],
+      "result": {
+        "winner": "B4",
+        "loser": "A4",
+        "home_score": 1,
+        "away_score": 0,
+        "method": "normal",
+        "home_on_target": 1,
+        "away_on_target": 0
+      }
+    },
+    {
+      "id": "final",
+      "stage": "final",
+      "group": null,
+      "home": "A3",
+      "away": "B1",
+      "label": "决赛",
+      "time": "10:45",
+      "date": "6月25日",
+      "status": "done",
+      "penalties": [
+        {
+          "round": 1,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:49:24.991906"
+        },
+        {
+          "round": 1,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:49:59.839571"
+        },
+        {
+          "round": 2,
+          "side": "home",
+          "goal": true,
+          "on_target": true,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:50:33.539961"
+        },
+        {
+          "round": 2,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:51:22.395400"
+        },
+        {
+          "round": 3,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:51:56.034741"
+        },
+        {
+          "round": 3,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:52:38.845801"
+        },
+        {
+          "round": 4,
+          "side": "home",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:53:58.046541"
+        },
+        {
+          "round": 4,
+          "side": "away",
+          "goal": false,
+          "on_target": false,
+          "celebration": false,
+          "celebration_score": 5,
+          "keeper_save": false,
+          "keeper_celebration": false,
+          "ts": "2026-06-25T10:54:31.282983"
+        }
+      ],
+      "result": {
+        "winner": "A3",
+        "loser": "B1",
+        "home_score": 2,
+        "away_score": 0,
+        "method": "early_finish",
+        "home_on_target": 2,
+        "away_on_target": 0
+      }
+    }
+  ],
+  "active_match": null,
+  "active_round": 5,
+  "active_side": "home",
+  "standings": {
+    "A1": {
+      "played": 3,
+      "wins": 0,
+      "losses": 3,
+      "points": 3,
+      "goals_for": 0,
+      "goals_against": 9,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0,
+      "rank": 4,
+      "group": "A"
+    },
+    "A2": {
+      "played": 3,
+      "wins": 1,
+      "losses": 2,
+      "points": 5,
+      "goals_for": 3,
+      "goals_against": 3,
+      "on_target": 3,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 8,
+      "rank": 3,
+      "group": "A"
+    },
+    "A3": {
+      "played": 3,
+      "wins": 3,
+      "losses": 0,
+      "points": 9,
+      "goals_for": 6,
+      "goals_against": 1,
+      "on_target": 6,
+      "celebrations": 1,
+      "celebration_score": 9,
+      "saves": 14,
+      "rank": 1,
+      "group": "A"
+    },
+    "A4": {
+      "played": 3,
+      "wins": 2,
+      "losses": 1,
+      "points": 7,
+      "goals_for": 6,
+      "goals_against": 2,
+      "on_target": 6,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 12,
+      "rank": 2,
+      "group": "A"
+    },
+    "B1": {
+      "played": 3,
+      "wins": 2,
+      "losses": 1,
+      "points": 7,
+      "goals_for": 7,
+      "goals_against": 5,
+      "on_target": 7,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 7,
+      "rank": 1,
+      "group": "B"
+    },
+    "B2": {
+      "played": 3,
+      "wins": 1,
+      "losses": 2,
+      "points": 5,
+      "goals_for": 5,
+      "goals_against": 6,
+      "on_target": 5,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 8,
+      "rank": 3,
+      "group": "B"
+    },
+    "B3": {
+      "played": 3,
+      "wins": 1,
+      "losses": 2,
+      "points": 5,
+      "goals_for": 5,
+      "goals_against": 8,
+      "on_target": 5,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 4,
+      "rank": 4,
+      "group": "B"
+    },
+    "B4": {
+      "played": 3,
+      "wins": 2,
+      "losses": 1,
+      "points": 7,
+      "goals_for": 5,
+      "goals_against": 3,
+      "on_target": 5,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 10,
+      "rank": 2,
+      "group": "B"
+    }
+  },
+  "last_updated": "2026-06-25T10:54:55.840485"
+}

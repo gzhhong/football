@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>记分操作台 — 机器人点球大赛</title>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:#1a1a2e;color:#eee;font-size:14px;height:100vh;overflow:hidden}
+.header{background:#16213e;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #0f3460;height:52px}
+.header h1{font-size:18px;color:#e94560}
+.conn{font-size:12px;color:#aaa}
+
+/* ══ SETUP SCREEN ══ */
+#setup-screen{padding:24px;display:none;height:calc(100vh - 52px);overflow-y:auto}
+#setup-screen.visible{display:block}
+.setup-title{font-size:22px;font-weight:bold;color:#e94560;margin-bottom:6px}
+.setup-sub{font-size:13px;color:#888;margin-bottom:24px}
+.setup-body{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.group-panel{background:#16213e;border-radius:10px;padding:16px}
+.group-panel h2{font-size:14px;color:#e94560;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.slot-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.slot-label{font-size:13px;font-weight:bold;color:#aaa;width:28px}
+.slot-select{flex:1;background:#0f3460;border:1px solid #333;border-radius:5px;color:#eee;padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer}
+.slot-select:focus{outline:none;border-color:#e94560}
+.slot-select option{background:#16213e}
+.slot-select.filled{border-color:#4ade80;color:#fff}
+.setup-footer{margin-top:20px;display:flex;align-items:center;gap:12px}
+.btn-confirm-setup{padding:11px 28px;background:#e94560;border:none;border-radius:6px;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+.btn-confirm-setup:disabled{background:#555;cursor:not-allowed}
+.btn-confirm-setup:hover:not(:disabled){background:#c73652}
+.btn-random-draw{padding:11px 20px;background:#0f3460;border:1px solid #e94560;border-radius:6px;color:#e94560;font-size:15px;font-weight:bold;cursor:pointer;transition:all .2s}
+.btn-random-draw:hover{background:#e94560;color:#fff}
+.setup-status{font-size:13px;color:#aaa}
+.setup-status.ok{color:#4ade80}
+.setup-status.err{color:#ef4444}
+.preview-panel{background:#16213e;border-radius:10px;padding:16px;grid-column:1/-1;margin-top:4px}
+.preview-panel h2{font-size:14px;color:#888;margin-bottom:10px}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.preview-group h3{font-size:12px;color:#e94560;margin-bottom:6px;text-transform:uppercase}
+.preview-match{font-size:12px;color:#aaa;padding:3px 0;border-bottom:1px solid #222}
+.preview-match span{color:#eee;font-weight:bold}
+
+/* ══ MAIN SCREEN ══ */
+#main-screen{display:none;height:calc(100vh - 52px);overflow:hidden}
+#main-screen.visible{display:grid;grid-template-columns:280px 1fr;gap:10px;padding:10px}
+
+/* left column */
+.match-list{background:#16213e;border-radius:8px;padding:10px;overflow-y:auto;height:100%}
+.match-list-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.match-list-header h2{font-size:13px;color:#e94560;text-transform:uppercase;letter-spacing:1px}
+.btn-regroup{font-size:11px;padding:3px 8px;background:transparent;border:1px solid #555;border-radius:3px;color:#888;cursor:pointer}
+.btn-regroup:hover{border-color:#e94560;color:#e94560}
+.match-group{margin-bottom:14px}
+.match-group-title{font-size:11px;color:#888;margin-bottom:4px;text-transform:uppercase}
+.match-item{padding:8px 10px;border-radius:6px;margin-bottom:4px;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.match-item:hover{background:#0f3460}
+.match-item.active-match{background:#e94560;border-color:#e94560}
+.match-item.done{opacity:.6}
+.mi-time{font-size:11px;color:#aaa}
+.mi-teams{font-size:13px;font-weight:bold;margin-top:2px}
+.mi-score{font-size:12px;color:#4ade80;margin-top:2px}
+
+/* right column: fixed height, internal scroll */
+.right-panel{display:flex;flex-direction:column;gap:8px;height:100%;overflow:hidden}
+.match-header{background:#16213e;border-radius:8px;padding:12px 20px;flex-shrink:0}
+.mh-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.team-box{text-align:center}
+.team-box .slot{font-size:11px;color:#888}
+.team-box .tname{font-size:15px;font-weight:bold;line-height:1.3;margin:3px 0}
+.team-box .robot{font-size:11px;color:#aaa}
+.score-box{text-align:center}
+.big-score{font-size:44px;font-weight:900;color:#e94560;line-height:1}
+.round-info{font-size:12px;color:#aaa;margin-top:4px}
+
+/* content area: fills remaining height, two columns */
+.content-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;overflow:hidden;min-height:0}
+.left-col{display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}
+.rounds-grid{background:#16213e;border-radius:8px;padding:12px;flex-shrink:0}
+.rounds-grid h3{font-size:12px;color:#888;margin-bottom:8px;text-transform:uppercase}
+.rg-table{width:100%;border-collapse:collapse}
+.rg-table th{font-size:11px;color:#888;padding:3px 5px;text-align:center;border-bottom:1px solid #333}
+.rg-table td{padding:4px 5px;text-align:center;font-size:13px;border-bottom:1px solid #222}
+.rg-table tr.cur td{background:#0f3460}
+.cell-goal{color:#4ade80;font-size:15px}
+.cell-miss{color:#ef4444;font-size:15px}
+.cell-pending{color:#444}
+
+/* input panel: no internal scroll, let left-col scroll */
+.input-panel{background:#16213e;border-radius:8px;padding:12px;flex-shrink:0}
+.input-panel h3{font-size:12px;color:#888;margin-bottom:10px;text-transform:uppercase}
+.shooting-team{background:#0f3460;border-radius:6px;padding:7px 12px;margin-bottom:10px;font-size:14px;font-weight:bold}
+.shooting-team span{color:#e94560}
+.input-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.input-row label{font-size:12px;width:74px;color:#aaa;flex-shrink:0}
+.toggle-group{display:flex;gap:5px;flex-wrap:wrap}
+.tbtn{padding:5px 12px;border-radius:4px;border:1px solid #444;background:transparent;color:#888;cursor:pointer;font-size:13px;transition:all .15s;white-space:nowrap}
+.tbtn:hover{border-color:#aaa;color:#eee}
+.tbtn.sel-green{background:#4ade80;border-color:#4ade80;color:#000;font-weight:bold}
+.tbtn.sel-red{background:#e94560;border-color:#e94560;color:#fff;font-weight:bold}
+.tbtn.sel-blue{background:#3b82f6;border-color:#3b82f6;color:#fff;font-weight:bold}
+.tbtn:disabled{opacity:.4;cursor:not-allowed}
+.score-slider{display:flex;align-items:center;gap:8px}
+.score-slider input[type=range]{width:100px;accent-color:#e94560}
+.score-val{font-size:15px;font-weight:bold;color:#e94560;width:22px;text-align:center}
+.btn-confirm{width:100%;padding:10px;background:#e94560;border:none;border-radius:6px;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;margin-top:6px;flex-shrink:0}
+.btn-confirm:hover{background:#c73652}
+.btn-confirm:disabled{background:#444;cursor:not-allowed;color:#888}
+.btn-undo{width:100%;padding:6px;background:transparent;border:1px solid #444;border-radius:4px;color:#888;cursor:pointer;font-size:12px;margin-top:4px}
+.btn-undo:hover{border-color:#e94560;color:#e94560}
+.btn-start{width:100%;padding:10px;background:#0f3460;border:1px solid #e94560;border-radius:6px;color:#e94560;font-size:14px;font-weight:bold;cursor:pointer;margin-top:6px}
+.btn-start:hover:not(:disabled){background:#e94560;color:#fff}
+.btn-start:disabled{opacity:.4;cursor:not-allowed}
+.no-match{color:#555;text-align:center;padding:40px;font-size:14px}
+
+/* standings */
+.standings-panel{background:#16213e;border-radius:8px;padding:12px;overflow-y:auto;min-height:0}
+.st-row{display:grid;grid-template-columns:18px 1fr 28px 28px 28px 42px 38px;gap:2px;align-items:center;padding:4px 2px;border-bottom:1px solid #222;font-size:11px}
+.st-row.hdr{font-size:10px;color:#666;border-bottom:2px solid #333}
+.pts{color:#e94560;font-weight:bold}
+.qual{color:#4ade80}
+
+/* alerts */
+.alert{background:#0f3460;border-left:3px solid #e94560;padding:8px 12px;border-radius:4px;font-size:13px;flex-shrink:0}
+
+/* manual panel */
+#manual-panel{flex-shrink:0}
+.manual-panel-inner{background:#16213e;border-radius:8px;padding:12px;border:2px solid #f59e0b}
+.manual-panel-inner h3{font-size:12px;color:#f59e0b;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.manual-section{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #333}
+.manual-section:last-child{margin-bottom:0;padding-bottom:0;border:none}
+.manual-section h4{font-size:12px;color:#aaa;margin-bottom:6px}
+.manual-btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-manual{padding:6px 12px;border-radius:4px;border:1px solid #f59e0b;background:transparent;color:#f59e0b;cursor:pointer;font-size:13px;font-family:inherit;transition:all .2s}
+.btn-manual:hover{background:#f59e0b;color:#000}
+.rank-order{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}
+.rank-item{display:flex;align-items:center;gap:8px;padding:5px 8px;background:#0f3460;border-radius:4px;border:1px solid #333;font-size:12px}
+.rank-item .rank-num{color:#888;width:18px}
+.rank-item .rank-name{flex:1}
+.rank-item .rank-arrows{display:flex;gap:3px}
+.rank-arrow{background:transparent;border:1px solid #555;border-radius:3px;color:#888;cursor:pointer;font-size:10px;padding:1px 5px;line-height:1.4}
+.rank-arrow:hover{color:#f59e0b;border-color:#f59e0b}
+.rank-item.manual-set{border-color:#f59e0b}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🤖 机器人点球大赛 — 操作台</h1>
+  <div class="conn" id="conn-status">连接中...</div>
+</div>
+
+<!-- ══ STEP 1: SETUP ══ -->
+<div id="setup-screen">
+  <div class="setup-title">第一步：分组设置</div>
+  <div class="setup-sub">手动用下拉菜单分配队伍，或点击「🎲 随机抽签」自动分组，确认后生成赛程</div>
+  <div class="setup-body">
+    <div class="group-panel">
+      <h2>A 组</h2>
+      <div class="slot-row"><span class="slot-label">A1</span><select class="slot-select" id="sel-A1" onchange="assignSlot('A1',this)"><option value="">— 未分配 —</option></select></div>
+      <div class="slot-row"><span class="slot-label">A2</span><select class="slot-select" id="sel-A2" onchange="assignSlot('A2',this)"><option value="">— 未分配 —</option></select></div>
+      <div class="slot-row"><span class="slot-label">A3</span><select class="slot-select" id="sel-A3" onchange="assignSlot('A3',this)"><option value="">— 未分配 —</option></select></div>
+      <div class="slot-row"><span class="slot-label">A4</span><select class="slot-select" id="sel-A4" onchange="assignSlot('A4',this)"><option value="">— 未分配 —</option></select></div>
+    </div>
+    <div class="group-panel">
+      <h2>B 组</h2>
+      <div class="slot-row"><span class="slot-label">B1</span><select class="slot-select" id="sel-B1" onchange="assignSlot('B1',this)"><option value="">— 未分配 —</option></select></div>
+      <div class="slot-row"><span class="slot-label">B2</span><select class="slot-select" id="sel-B2" onchange="assignSlot('B2',this)"><option value="">— 未分配 —</option></select></div>
+      <div class="slot-row"><span class="slot-label">B3</span><select class="slot-select" id="sel-B3" onchange="assignSlot('B3',this)"><option value="">— 未分配 —</option></select></div>
+      <div class="slot-row"><span class="slot-label">B4</span><select class="slot-select" id="sel-B4" onchange="assignSlot('B4',this)"><option value="">— 未分配 —</option></select></div>
+    </div>
+    <div class="preview-panel" id="preview-panel" style="display:none">
+      <h2>赛程预览</h2>
+      <div class="preview-grid" id="preview-grid"></div>
+    </div>
+  </div>
+  <div class="setup-footer">
+    <button class="btn-random-draw" onclick="randomDraw()">🎲 随机抽签</button>
+    <button class="btn-confirm-setup" id="btn-confirm-setup" onclick="confirmSetup()" disabled>确认分组，生成赛程 ▶</button>
+    <span class="setup-status" id="setup-status">请先分配全部8个位置</span>
+  </div>
+</div>
+
+<!-- ══ STEP 2: MAIN ══ -->
+<div id="main-screen">
+  <div class="match-list">
+    <div class="match-list-header">
+      <h2>比赛列表</h2>
+      <button class="btn-regroup" onclick="resetSetup()">↩ 重新分组</button>
+    </div>
+    <div id="match-list-body"></div>
+  </div>
+  <div class="right-panel">
+    <div id="alert-box"></div>
+    <div id="manual-panel"></div>
+    <div class="match-header" id="match-header"><div class="no-match">← 从左侧选择一场比赛</div></div>
+    <div class="content-row">
+      <div class="left-col">
+        <div class="rounds-grid" id="rounds-grid" style="display:none"></div>
+        <div class="input-panel" id="input-panel" style="display:none"></div>
+      </div>
+      <div class="standings-panel" id="standings-panel"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const socket = io();
+let state = null;
+let selectedMatch = null;
+let pi = { goal: null, on_target: false, celebration: false, celebration_score: 5, keeper_save: false, keeper_celebration: false };
+
+const SLOTS = ["A1","A2","A3","A4","B1","B2","B3","B4"];
+const SCHEDULE = [
+  ["A1","A3"],["B1","B3"],["A2","A4"],["B2","B4"],
+  ["A1","A4"],["B1","B4"],["A2","A3"],["B2","B3"],
+  ["A1","A2"],["B1","B2"],["A3","A4"],["B3","B4"],
+];
+const TIMES = ["14:10","14:25","14:40","14:55","15:10","15:25","15:40","15:55","16:10","16:25","16:40","16:55"];
+
+socket.on('connect',    () => { document.getElementById('conn-status').textContent = '✅ 已连接'; });
+socket.on('disconnect', () => { document.getElementById('conn-status').textContent = '❌ 断开'; });
+socket.on('state_update', s => { state = s; render(); });
+
+async function loadState() {
+  const r = await fetch('/api/state');
+  state = await r.json();
+  render();
+}
+
+// ── RENDER ROUTER ──
+function render() {
+  if (!state) return;
+  if (state.phase === 'setup') {
+    document.getElementById('setup-screen').classList.add('visible');
+    document.getElementById('main-screen').classList.remove('visible');
+    renderSetup();
+  } else {
+    document.getElementById('setup-screen').classList.remove('visible');
+    document.getElementById('main-screen').classList.add('visible');
+    renderMain();
+  }
+}
+
+// ── SETUP ──
+function renderSetup() {
+  const pool = state.team_pool || [];
+  const teams = state.teams || {};
+  SLOTS.forEach(slot => {
+    const sel = document.getElementById('sel-' + slot);
+    const current = teams[slot];
+    const currentIdx = current ? pool.findIndex(t => t.name_zh === current.name_zh) : -1;
+    sel.innerHTML = '<option value="">— 未分配 —</option>';
+    pool.forEach((t, i) => {
+      const usedBy = SLOTS.find(s => s !== slot && teams[s] && teams[s].name_zh === t.name_zh);
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${t.name_zh}（${t.robot}）`;
+      if (usedBy) { opt.disabled = true; opt.textContent += ` [已分配至${usedBy}]`; }
+      if (i === currentIdx) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.className = 'slot-select' + (current ? ' filled' : '');
+  });
+  const filled = SLOTS.filter(s => teams[s]).length;
+  const allFilled = filled === 8;
+  const hasDupe = checkDuplicates(teams);
+  const btn = document.getElementById('btn-confirm-setup');
+  const status = document.getElementById('setup-status');
+  if (hasDupe) {
+    btn.disabled = true; status.className = 'setup-status err'; status.textContent = '⚠️ 有重复的队伍，请重新分配';
+  } else if (!allFilled) {
+    btn.disabled = true; status.className = 'setup-status'; status.textContent = `已分配 ${filled}/8 个位置`;
+  } else {
+    btn.disabled = false; status.className = 'setup-status ok'; status.textContent = '✅ 全部分配完成，可以确认';
+  }
+  if (allFilled && !hasDupe) {
+    document.getElementById('preview-panel').style.display = '';
+    renderPreview(teams);
+  } else {
+    document.getElementById('preview-panel').style.display = 'none';
+  }
+}
+
+function checkDuplicates(teams) {
+  const vals = SLOTS.map(s => teams[s] ? teams[s].name_zh : null).filter(Boolean);
+  return vals.length !== new Set(vals).size;
+}
+
+function renderPreview(teams) {
+  const grid = document.getElementById('preview-grid');
+  const name = slot => teams[slot] ? teams[slot].name_zh : slot;
+  let html = '<div><h3 style="font-size:12px;color:#e94560;margin-bottom:6px">A 组赛程</h3>';
+  SCHEDULE.forEach(([h,a], i) => {
+    if (!h.startsWith('A')) return;
+    html += `<div class="preview-match">${TIMES[i]} <span>${name(h)}</span> vs <span>${name(a)}</span></div>`;
+  });
+  html += '</div><div><h3 style="font-size:12px;color:#e94560;margin-bottom:6px">B 组赛程</h3>';
+  SCHEDULE.forEach(([h,a], i) => {
+    if (!h.startsWith('B')) return;
+    html += `<div class="preview-match">${TIMES[i]} <span>${name(h)}</span> vs <span>${name(a)}</span></div>`;
+  });
+  html += '</div>';
+  grid.innerHTML = html;
+}
+
+async function assignSlot(slot, sel) {
+  const val = sel.value === '' ? null : parseInt(sel.value);
+  await fetch('/api/assign_team', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({slot, team_id: val}) });
+  const r = await fetch('/api/state');
+  state = await r.json();
+  renderSetup();
+}
+
+async function randomDraw() {
+  const btn = document.querySelector('.btn-random-draw');
+  btn.textContent = '🎲 抽签中...'; btn.disabled = true;
+  await fetch('/api/random_draw', {method:'POST'});
+  const r = await fetch('/api/state');
+  state = await r.json();
+  renderSetup();
+  btn.textContent = '🎲 重新抽签'; btn.disabled = false;
+}
+
+async function confirmSetup() {
+  const r = await fetch('/api/confirm_setup', {method:'POST'});
+  const d = await r.json();
+  if (d.error) { alert(d.error); }
+}
+
+async function resetSetup() {
+  const r = await fetch('/api/reset_setup', {method:'POST'});
+  const d = await r.json();
+  if (d.error) { alert(d.error); }
+}
+
+// ── MANUAL OVERRIDES ──
+function renderManualPanel() {
+  const panel = document.getElementById('manual-panel');
+  const drawMatches = (state.matches || []).filter(m => m.status === 'draw_lots');
+  const needsRankA = groupNeedsManualRank('A');
+  const needsRankB = groupNeedsManualRank('B');
+  if (drawMatches.length === 0 && !needsRankA && !needsRankB) { panel.innerHTML = ''; return; }
+
+  let html = '<div class="manual-panel-inner"><h3>⚠️ 需要手动裁决</h3>';
+  drawMatches.forEach(m => {
+    const hn = teamName(m.home); const an = teamName(m.away);
+    html += `<div class="manual-section">
+      <h4>比赛 ${m.id}：${hn} vs ${an} — 全部相同，请抽签选择胜者</h4>
+      <div class="manual-btn-row">
+        <button class="btn-manual" onclick="manualMatchResult('${m.id}','home')">🏆 ${hn} 获胜</button>
+        <button class="btn-manual" onclick="manualMatchResult('${m.id}','away')">🏆 ${an} 获胜</button>
+      </div></div>`;
+  });
+  for (const grp of ['A','B']) {
+    if (!groupNeedsManualRank(grp)) continue;
+    const slots = SLOTS.filter(s => s.startsWith(grp));
+    const st = state.standings;
+    const ranked = slots.slice().sort((a,b) => (st[a]?.rank||99) - (st[b]?.rank||99));
+    html += `<div class="manual-section">
+      <h4>${grp} 组排名相同，请用箭头调整顺序后确认</h4>
+      <div class="rank-order" id="rank-order-${grp}">`;
+    ranked.forEach((slot, i) => {
+      html += `<div class="rank-item ${st[slot]?.rank_manual?'manual-set':''}" id="ri-${slot}">
+        <span class="rank-num">${i+1}</span>
+        <span class="rank-name">${teamName(slot)}</span>
+        <div class="rank-arrows">
+          <button class="rank-arrow" onclick="moveRank('${grp}','${slot}',-1)">▲</button>
+          <button class="rank-arrow" onclick="moveRank('${grp}','${slot}',+1)">▼</button>
+        </div></div>`;
+    });
+    html += `</div><button class="btn-manual" onclick="confirmManualRank('${grp}')">✅ 确认 ${grp} 组排名</button></div>`;
+  }
+  html += '</div>';
+  panel.innerHTML = html;
+}
+
+function groupNeedsManualRank(grp) {
+  const groupDone = (state.matches||[]).filter(m=>m.stage==='group'&&m.group===grp&&m.status==='done').length === 6;
+  if (!groupDone) return false;
+  const st = state.standings || {};
+  const slots = Object.keys(state.teams||{}).filter(s=>s.startsWith(grp)&&state.teams[s]);
+  // If any slot already has rank_manual=true, ranking is confirmed — hide panel
+  if (slots.some(s => st[s]?.rank_manual)) return false;
+  // Check if sf slots for this group are still null after group is done
+  const sf1 = (state.matches||[]).find(m=>m.id==='sf1');
+  const sf2 = (state.matches||[]).find(m=>m.id==='sf2');
+  if (grp === 'A' && sf1 && !sf1.home) return true;
+  if (grp === 'B' && sf2 && !sf2.home) return true;
+  return false;
+}
+
+function moveRank(grp, slot, dir) {
+  const container = document.getElementById(`rank-order-${grp}`);
+  const items = Array.from(container.querySelectorAll('.rank-item'));
+  const idx = items.findIndex(el => el.id === `ri-${slot}`);
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= items.length) return;
+  if (dir === -1) container.insertBefore(items[idx], items[newIdx]);
+  else container.insertBefore(items[newIdx], items[idx]);
+  Array.from(container.querySelectorAll('.rank-item')).forEach((el, i) => {
+    el.querySelector('.rank-num').textContent = i + 1;
+  });
+}
+
+async function confirmManualRank(grp) {
+  const container = document.getElementById(`rank-order-${grp}`);
+  const ranked_slots = Array.from(container.querySelectorAll('.rank-item')).map(el => el.id.replace('ri-',''));
+  const r = await fetch('/api/manual_group_rank', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({group: grp, ranked_slots}) });
+  const d = await r.json();
+  if (d.error) alert(d.error);
+}
+
+async function manualMatchResult(mid, winner_side) {
+  const r = await fetch('/api/manual_match_result', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({match_id: mid, winner_side}) });
+  const d = await r.json();
+  if (d.error) alert(d.error);
+}
+
+// ── MAIN ──
+function teamName(tid) {
+  if (!tid || !state) return tid || '待定';
+  const t = state.teams[tid];
+  return t ? t.name_zh : tid;
+}
+
+function renderMain() {
+  renderMatchList();
+  renderManualPanel();
+  if (selectedMatch) {
+    const m = state.matches.find(x => x.id === selectedMatch);
+    if (m) renderRight(m);
+  }
+  renderStandings();
+}
+
+function renderMatchList() {
+  const el = document.getElementById('match-list-body');
+  const groups = {
+    'A组小组赛': state.matches.filter(m => m.stage==='group' && m.group==='A'),
+    'B组小组赛': state.matches.filter(m => m.stage==='group' && m.group==='B'),
+    '淘汰赛':    state.matches.filter(m => m.stage!=='group'),
+  };
+  el.innerHTML = '';
+  for (const [gname, matches] of Object.entries(groups)) {
+    const gd = document.createElement('div');
+    gd.className = 'match-group';
+    gd.innerHTML = `<div class="match-group-title">${gname}</div>`;
+    matches.forEach(m => {
+      const isActive = state.active_match === m.id;
+      const isDone = m.status === 'done';
+      const hn = teamName(m.home); const an = teamName(m.away);
+      const scoreStr = isDone ? `${m.result.home_score}:${m.result.away_score} ✓` : isActive ? '🔴 进行中' : '';
+      const d = document.createElement('div');
+      d.className = `match-item${isActive?' active-match':''}${isDone?' done':''}`;
+      d.innerHTML = `<div class="mi-time">${m.date} ${m.time} · ${m.id}</div>
+        <div class="mi-teams">${hn} vs ${an}</div>
+        ${scoreStr ? `<div class="mi-score">${scoreStr}</div>` : ''}`;
+      d.onclick = () => { selectedMatch = m.id; renderMain(); };
+      gd.appendChild(d);
+    });
+    el.appendChild(gd);
+  }
+}
+
+function renderRight(m) {
+  const isActive = state.active_match === m.id;
+  const hs = (isActive || m.status==='done') ? penScore(m.penalties,'home') : '-';
+  const as_ = (isActive || m.status==='done') ? penScore(m.penalties,'away') : '-';
+  const rndInfo = isActive
+    ? `第${state.active_round}轮 · ${state.active_side==='home'?teamName(m.home):teamName(m.away)} 射门`
+    : m.status==='done' ? `比赛结束 · 胜者: ${teamName(m.result?.winner)}` : '';
+
+  document.getElementById('match-header').innerHTML = `
+    <div class="mh-inner">
+      <div class="team-box">
+        <div class="slot">${m.home||'TBD'} · 主队</div>
+        <div class="tname">${teamName(m.home)}</div>
+        <div class="robot">${m.home&&state.teams[m.home]?state.teams[m.home].robot:''}</div>
+      </div>
+      <div class="score-box">
+        <div class="big-score">${hs}<span style="color:#333;font-size:28px"> : </span>${as_}</div>
+        <div class="round-info">${rndInfo}</div>
+      </div>
+      <div class="team-box">
+        <div class="slot">${m.away||'TBD'} · 客队</div>
+        <div class="tname">${teamName(m.away)}</div>
+        <div class="robot">${m.away&&state.teams[m.away]?state.teams[m.away].robot:''}</div>
+      </div>
+    </div>`;
+
+  if (isActive) {
+    document.getElementById('rounds-grid').style.display = '';
+    document.getElementById('input-panel').style.display = '';
+    renderRoundsGrid(m);
+    renderInputPanel(m);
+  } else if (m.status === 'done') {
+    document.getElementById('rounds-grid').style.display = '';
+    document.getElementById('input-panel').style.display = 'none';
+    renderRoundsGrid(m);
+  } else {
+    document.getElementById('rounds-grid').style.display = 'none';
+    document.getElementById('input-panel').style.display = '';
+    const canStart = m.home && m.away && !state.active_match;
+    document.getElementById('input-panel').innerHTML = `
+      <h3>开始比赛</h3>
+      <div style="padding:12px 0">
+        ${!m.home||!m.away ? '<div style="color:#aaa;margin-bottom:10px;font-size:13px">⏳ 等待晋级队伍确定...</div>' : ''}
+        ${state.active_match && state.active_match!==m.id ? '<div style="color:#e94560;margin-bottom:10px;font-size:13px">⚠️ 另一场比赛进行中</div>' : ''}
+        <button class="btn-start" onclick="startMatch('${m.id}')" ${!canStart?'disabled':''}>▶ 开始 ${m.id} 号比赛</button>
+      </div>`;
+  }
+}
+
+function penScore(pens, side) { return pens.filter(p => p.side===side && p.goal).length; }
+
+function renderRoundsGrid(m) {
+  const pens = m.penalties;
+  const maxRound = Math.max(5, ...pens.map(p=>p.round), (state.active_match===m.id ? state.active_round : 1));
+  const hn = teamName(m.home).slice(0,4); const an = teamName(m.away).slice(0,4);
+  let html = `<h3>点球记录</h3><table class="rg-table">
+    <tr><th>轮</th><th colspan="3" style="color:#aaa;font-size:10px">${hn}（主）</th><th colspan="3" style="color:#aaa;font-size:10px">${an}（客）</th></tr>
+    <tr><th></th><th>进</th><th>正</th><th>庆</th><th>进</th><th>正</th><th>庆</th></tr>`;
+  for (let r=1; r<=maxRound; r++) {
+    const hp = pens.find(p=>p.side==='home'&&p.round===r);
+    const ap = pens.find(p=>p.side==='away'&&p.round===r);
+    const isCur = state.active_match===m.id && state.active_round===r;
+    html += `<tr class="${isCur?'cur':''}">
+      <td style="color:#888">${r<=5?r:`+${r-5}`}</td>
+      <td>${hp?(hp.goal?'<span class="cell-goal">⚽</span>':'<span class="cell-miss">✗</span>'):'<span class="cell-pending">·</span>'}</td>
+      <td>${hp?(hp.on_target?'✓':'-'):''}</td>
+      <td>${hp?(hp.celebration?`⭐${hp.celebration_score}`:'-'):''}</td>
+      <td>${ap?(ap.goal?'<span class="cell-goal">⚽</span>':'<span class="cell-miss">✗</span>'):'<span class="cell-pending">·</span>'}</td>
+      <td>${ap?(ap.on_target?'✓':'-'):''}</td>
+      <td>${ap?(ap.celebration?`⭐${ap.celebration_score}`:'-'):''}</td>
+    </tr>`;
+  }
+  html += '</table>';
+  document.getElementById('rounds-grid').innerHTML = html;
+}
+
+function canFinishEarly(m) {
+  // Only valid in rounds 1-5, when one team has an insurmountable lead
+  const pens = m.penalties;
+  const round = state.active_round;
+  if (round > 5) return false;  // extra time — no early finish
+
+  const hs = pens.filter(p => p.side === 'home' && p.goal).length;
+  const as_ = pens.filter(p => p.side === 'away' && p.goal).length;
+
+  // Rounds remaining for the TRAILING team after current round completes
+  // current round: both teams still need to shoot (or away hasn't shot yet)
+  // remaining rounds after this round: 5 - round
+  const shotsLeft = 5 - round; // full rounds remaining after this round
+
+  const diff = Math.abs(hs - as_);
+  // Leader can't be caught even if trailer scores all remaining shots
+  return diff > shotsLeft;
+}
+
+function earlyFinishWinner(m) {
+  const pens = m.penalties;
+  const hs = pens.filter(p => p.side === 'home' && p.goal).length;
+  const as_ = pens.filter(p => p.side === 'away' && p.goal).length;
+  return hs > as_ ? 'home' : 'away';
+}
+
+function renderInputPanel(m) {
+  if (state.active_match !== m.id) return;
+  const side = state.active_side;
+  const shooter = side === 'home' ? m.home : m.away;
+
+  const earlyFinish = canFinishEarly(m);
+  const earlyBtn = earlyFinish ? `
+    <div style="background:rgba(245,158,11,.1);border:1px solid #f59e0b;border-radius:6px;padding:10px 12px;margin-top:8px">
+      <div style="font-size:12px;color:#f59e0b;margin-bottom:6px">⚡ 比分已无法追平，可以提前结束比赛</div>
+      <button class="btn-confirm" style="background:#f59e0b;color:#000" onclick="finishEarly('${m.id}')">
+        🏁 结束比赛
+      </button>
+    </div>` : '';
+
+  document.getElementById('input-panel').innerHTML = `
+    <h3>录入点球结果</h3>
+    <div class="shooting-team">射门方：<span>${teamName(shooter)}</span></div>
+    <div class="input-row">
+      <label>⚽ 结果</label>
+      <div class="toggle-group">
+        <button class="tbtn ${pi.goal===true?'sel-green':''}" onclick="setGoal(true)">进球 ✓</button>
+        <button class="tbtn ${pi.goal===false?'sel-red':''}" onclick="setGoal(false)">未进 ✗</button>
+      </div>
+    </div>
+    <div class="input-row">
+      <label>🎯 射正</label>
+      <div class="toggle-group">
+        <button class="tbtn ${pi.on_target?'sel-blue':''}" onclick="toggleField('on_target')" ${pi.goal===true?'disabled':''}>
+          ${pi.on_target?'射正 ✓':'射偏'}
+        </button>
+      </div>
+    </div>
+    <div class="input-row">
+      <label>🎉 庆祝</label>
+      <div class="toggle-group">
+        <button class="tbtn ${pi.celebration?'sel-blue':''}" onclick="toggleField('celebration')">
+          ${pi.celebration?'有庆祝':'无庆祝'}
+        </button>
+      </div>
+    </div>
+    ${pi.celebration?`
+    <div class="input-row">
+      <label>庆祝评分</label>
+      <div class="score-slider">
+        <input type="range" min="1" max="10" value="${pi.celebration_score}" oninput="setCelScore(this.value)">
+        <div class="score-val" id="cel-val">${pi.celebration_score}</div>
+      </div>
+    </div>`:''}
+    <div class="input-row">
+      <label>🧤 守门员</label>
+      <div class="toggle-group">
+        <button class="tbtn ${pi.keeper_save?'sel-green':''}" onclick="toggleField('keeper_save')">${pi.keeper_save?'扑救成功':'未扑救'}</button>
+        <button class="tbtn ${pi.keeper_celebration?'sel-blue':''}" onclick="toggleField('keeper_celebration')">${pi.keeper_celebration?'守门庆祝':'无庆祝'}</button>
+      </div>
+    </div>
+    <button class="btn-confirm" onclick="confirmPenalty()" ${pi.goal===null?'disabled':''}>
+      ${pi.goal===null?'请先选择进球/未进':'✅ 确认录入'}
+    </button>
+    <button class="btn-undo" onclick="undoPenalty()">↩ 撤销上一次</button>
+    ${earlyBtn}`;
+}
+
+function setGoal(v) {
+  pi.goal = v;
+  if (v) {
+    pi.on_target = true;
+    pi.keeper_save = false; // scored = keeper didn't save
+  } else {
+    pi.keeper_save = true;  // missed: default to save, operator unchecks if ball went wide
+  }
+  const m = state.matches.find(x => x.id === selectedMatch);
+  if (m) renderInputPanel(m);
+}
+
+function toggleField(k) {
+  pi[k] = !pi[k];
+  if (k === 'celebration' && !pi[k]) pi.celebration_score = 5;
+  // When toggling on_target while goal=false, sync keeper_save
+  if (k === 'on_target' && pi.goal === false) {
+    pi.keeper_save = pi.on_target;
+  }
+  // When toggling keeper_save off while on_target=true and goal=false,
+  // also unset on_target (can't save a shot that wasn't on target)
+  if (k === 'keeper_save' && !pi.keeper_save && pi.goal === false) {
+    pi.on_target = false;
+  }
+  const m = state.matches.find(x => x.id === selectedMatch);
+  if (m) renderInputPanel(m);
+}
+
+function setCelScore(v) {
+  pi.celebration_score = parseInt(v);
+  const el = document.getElementById('cel-val');
+  if (el) el.textContent = v;
+}
+
+async function confirmPenalty() {
+  if (pi.goal === null) return;
+  // Snapshot and reset pi BEFORE the fetch so next render shows clean state
+  const payload = {...pi};
+  pi = { goal: null, on_target: false, celebration: false, celebration_score: 5, keeper_save: false, keeper_celebration: false };
+
+  const r = await fetch('/api/record_penalty', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  });
+  const data = await r.json();
+
+  if (data.done) {
+    const msg = data.winner_side
+      ? `✅ 比赛结束！胜者：${data.winner_side==='home'?'主队':'客队'}（${data.method}）`
+      : '⚠️ 全部相同！请抽签决定胜负';
+    document.getElementById('alert-box').innerHTML = `<div class="alert">${msg}</div>`;
+    setTimeout(() => { document.getElementById('alert-box').innerHTML = ''; }, 8000);
+  }
+  // state_update from socket will call render() → renderMain() → renderRight() with fresh state
+}
+
+async function finishEarly(mid) {
+  if (!confirm('确认提前结束比赛？将按当前比分计算胜负。')) return;
+  const r = await fetch('/api/finish_early', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({match_id: mid})
+  });
+  const d = await r.json();
+  if (d.error) { alert(d.error); return; }
+  const msg = `✅ 比赛提前结束！胜者：${d.winner_side === 'home' ? '主队' : '客队'}`;
+  document.getElementById('alert-box').innerHTML = `<div class="alert">${msg}</div>`;
+  setTimeout(() => { document.getElementById('alert-box').innerHTML = ''; }, 6000);
+}
+
+async function undoPenalty() {
+  pi = { goal: null, on_target: false, celebration: false, celebration_score: 5, keeper_save: false, keeper_celebration: false };
+  await fetch('/api/undo_penalty', {method:'POST'});
+}
+
+async function startMatch(mid) {
+  await fetch('/api/start_match', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({match_id: mid}) });
+}
+
+function renderStandings() {
+  const st = state.standings;
+  let html = '<div style="font-size:11px;color:#888;margin-bottom:6px;text-transform:uppercase">实时积分榜</div>';
+  for (const grp of ['A','B']) {
+    const members = Object.keys(state.teams||{}).filter(t => t.startsWith(grp) && state.teams[t]);
+    const ranked = members.sort((a,b) => {
+      const sa=st[a]||{}, sb=st[b]||{};
+      return (sb.points||0)-(sa.points||0) || ((sb.goals_for||0)-(sb.goals_against||0))-((sa.goals_for||0)-(sa.goals_against||0));
+    });
+    html += `<div style="font-size:11px;color:#e94560;margin:6px 0 3px">${grp} 组</div>`;
+    html += `<div class="st-row hdr"><span>#</span><span>队伍</span><span>场</span><span>胜</span><span>负</span><span>球</span><span class="pts">分</span></div>`;
+    ranked.forEach((tid,i) => {
+      const s=st[tid]||{}; const qual=i<2;
+      html += `<div class="st-row">
+        <span class="${qual?'qual':''}">${i+1}</span>
+        <span title="${state.teams[tid]?.name_en||''}" style="${qual?'color:#4ade80':''}">${(state.teams[tid]?.name_zh||tid).slice(0,6)}</span>
+        <span>${s.played||0}</span><span>${s.wins||0}</span><span>${s.losses||0}</span>
+        <span>${s.goals_for||0}:${s.goals_against||0}</span>
+        <span class="pts">${s.points||0}</span>
+      </div>`;
+    });
+  }
+  document.getElementById('standings-panel').innerHTML = html;
+}
+
+loadState();
+</script>
+</body>
+</html>

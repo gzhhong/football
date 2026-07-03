@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>技术统计与奖项 — 机器人点球大赛</title>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:#0a0a1a;color:#eee;min-height:100vh;padding:24px}
+h1{font-size:28px;font-weight:900;color:#e94560;margin-bottom:24px;text-align:center;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.card{background:rgba(255,255,255,.05);border-radius:12px;padding:20px;border:1px solid rgba(233,69,96,.2)}
+.card h2{font-size:13px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.award-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.award-item:last-child{border:none}
+.medal{font-size:20px;width:30px;text-align:center}
+.award-name{font-size:14px;font-weight:bold;flex:1}
+.award-val{font-size:16px;color:#e94560;font-weight:900}
+.stat-table{width:100%;border-collapse:collapse}
+.stat-table th{font-size:11px;color:#666;padding:4px 8px;text-align:center;border-bottom:1px solid #333}
+.stat-table td{padding:6px 8px;font-size:13px;text-align:center;border-bottom:1px solid #1a1a3a}
+.stat-table td:first-child{text-align:left;font-weight:bold}
+.highlight{color:#e94560;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🏆 技术统计与奖项</h1>
+<div class="grid" id="awards-grid"></div>
+<div class="card" id="team-stats-card">
+  <h2>各队技术统计</h2>
+  <div id="team-stats"></div>
+</div>
+
+<script>
+const socket = io();
+let state = null;
+socket.on('state_update', s => { state = s; render(); });
+
+async function init() {
+  const r = await fetch('/api/state');
+  state = await r.json();
+  render();
+}
+
+function teamName(tid) {
+  return state?.teams[tid]?.name_zh || tid;
+}
+
+function render() {
+  if (!state) return;
+  const aw = state.awards || {};
+
+  const medals = ['🥇','🥈','🥉'];
+
+  function awardCard(title, items, valLabel) {
+    const rows = (items||[]).map((x,i) => `
+      <div class="award-item">
+        <span class="medal">${medals[i]||''}</span>
+        <span class="award-name">${teamName(x[0])}</span>
+        <span class="award-val">${x[1]} ${valLabel}</span>
+      </div>`).join('');
+    return `<div class="card"><h2>${title}</h2>${rows||'<div style="color:#555;padding:10px">暂无数据</div>'}</div>`;
+  }
+
+  document.getElementById('awards-grid').innerHTML =
+    awardCard('⚽ 金球奖 · 进球最多', aw.golden_boot, '球') +
+    awardCard('🧤 金手套 · 扑救最多', aw.golden_glove, '次') +
+    awardCard('🎉 最佳庆祝 · 最高单次得分', aw.best_celebration, '分');
+
+  // Team stats table
+  const ts = aw.team_stats || {};
+  const tids = Object.keys(state.teams);
+  const sorted = tids.sort((a,b) => (ts[b]?.goals||0)-(ts[a]?.goals||0));
+  let table = `<table class="stat-table">
+    <tr><th>队伍</th><th>射门</th><th>进球</th><th>进球率</th><th>射正</th><th>射正率</th><th>扑救</th><th>庆祝次数</th><th>庆祝总分</th></tr>`;
+  sorted.forEach(tid => {
+    const s = state.standings[tid]; const t = ts[tid]||{};
+    table += `<tr>
+      <td>${teamName(tid)}</td>
+      <td>${t.shots||0}</td>
+      <td class="${t.goals?'highlight':''}">${t.goals||0}</td>
+      <td>${t.goal_rate||0}%</td>
+      <td>${t.on_target||0}</td>
+      <td>${t.on_target_rate||0}%</td>
+      <td>${s?.saves||0}</td>
+      <td>${s?.celebrations||0}</td>
+      <td>${s?.celebration_score||0}</td>
+    </tr>`;
+  });
+  table += '</table>';
+  document.getElementById('team-stats').innerHTML = table;
+}
+
+init();
+</script>
+</body>
+</html>

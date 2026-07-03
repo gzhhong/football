@@ -1,0 +1,403 @@
+{
+  "phase": "active",
+  "teams": {
+    "A1": {
+      "id": 0,
+      "name_zh": "深圳子空间机器人有限公司",
+      "name_en": "Shenzhen Subspace Robotics",
+      "robot": "Neme H0"
+    },
+    "A2": {
+      "id": 2,
+      "name_zh": "中移（杭州）信息技术有限公司",
+      "name_en": "China Mobile (Hangzhou) Information Technology",
+      "robot": "CM-H2-A"
+    },
+    "A3": {
+      "id": 4,
+      "name_zh": "杭州中领未来科技有限公司",
+      "name_en": "Hangzhou Zhongling Future Technology",
+      "robot": "Unitree G1-edu2"
+    },
+    "A4": {
+      "id": 3,
+      "name_zh": "杭州千寻机器人有限公司",
+      "name_en": "Hangzhou Qianxun Robotics",
+      "robot": "Unitree R1"
+    },
+    "B1": {
+      "id": 1,
+      "name_zh": "天树探界（北京）科技有限公司",
+      "name_en": "Tianshutanjie (Beijing)",
+      "robot": "Booster K1"
+    },
+    "B2": {
+      "id": 5,
+      "name_zh": "海南中启具身科技有限公司",
+      "name_en": "Hainan Zhongqi Embodied Technology",
+      "robot": "Agibot Lingxi X2"
+    },
+    "B3": {
+      "id": 6,
+      "name_zh": "北京云泽智汇科技有限公司",
+      "name_en": "Beijing Yunze Zhihui Science & Technology",
+      "robot": "Booster K1"
+    },
+    "B4": {
+      "id": 7,
+      "name_zh": "杭州星枢智能机器人有限公司",
+      "name_en": "Hangzhou Star Pivot Intelligent Robotics",
+      "robot": "Noetix E1"
+    }
+  },
+  "team_pool": [
+    {
+      "id": 0,
+      "name_zh": "深圳子空间机器人有限公司",
+      "name_en": "Shenzhen Subspace Robotics",
+      "robot": "Neme H0"
+    },
+    {
+      "id": 1,
+      "name_zh": "天树探界（北京）科技有限公司",
+      "name_en": "Tianshutanjie (Beijing)",
+      "robot": "Booster K1"
+    },
+    {
+      "id": 2,
+      "name_zh": "中移（杭州）信息技术有限公司",
+      "name_en": "China Mobile (Hangzhou) Information Technology",
+      "robot": "CM-H2-A"
+    },
+    {
+      "id": 3,
+      "name_zh": "杭州千寻机器人有限公司",
+      "name_en": "Hangzhou Qianxun Robotics",
+      "robot": "Unitree R1"
+    },
+    {
+      "id": 4,
+      "name_zh": "杭州中领未来科技有限公司",
+      "name_en": "Hangzhou Zhongling Future Technology",
+      "robot": "Unitree G1-edu2"
+    },
+    {
+      "id": 5,
+      "name_zh": "海南中启具身科技有限公司",
+      "name_en": "Hainan Zhongqi Embodied Technology",
+      "robot": "Agibot Lingxi X2"
+    },
+    {
+      "id": 6,
+      "name_zh": "北京云泽智汇科技有限公司",
+      "name_en": "Beijing Yunze Zhihui Science & Technology",
+      "robot": "Booster K1"
+    },
+    {
+      "id": 7,
+      "name_zh": "杭州星枢智能机器人有限公司",
+      "name_en": "Hangzhou Star Pivot Intelligent Robotics",
+      "robot": "Noetix E1"
+    }
+  ],
+  "matches": [
+    {
+      "id": "G01",
+      "stage": "group",
+      "group": "A",
+      "home": "A1",
+      "away": "A3",
+      "time": "14:10",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G02",
+      "stage": "group",
+      "group": "B",
+      "home": "B1",
+      "away": "B3",
+      "time": "14:25",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G03",
+      "stage": "group",
+      "group": "A",
+      "home": "A2",
+      "away": "A4",
+      "time": "14:40",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G04",
+      "stage": "group",
+      "group": "B",
+      "home": "B2",
+      "away": "B4",
+      "time": "14:55",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G05",
+      "stage": "group",
+      "group": "A",
+      "home": "A1",
+      "away": "A4",
+      "time": "15:10",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G06",
+      "stage": "group",
+      "group": "B",
+      "home": "B1",
+      "away": "B4",
+      "time": "15:25",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G07",
+      "stage": "group",
+      "group": "A",
+      "home": "A2",
+      "away": "A3",
+      "time": "15:40",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G08",
+      "stage": "group",
+      "group": "B",
+      "home": "B2",
+      "away": "B3",
+      "time": "15:55",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G09",
+      "stage": "group",
+      "group": "A",
+      "home": "A1",
+      "away": "A2",
+      "time": "16:10",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G10",
+      "stage": "group",
+      "group": "B",
+      "home": "B1",
+      "away": "B2",
+      "time": "16:25",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G11",
+      "stage": "group",
+      "group": "A",
+      "home": "A3",
+      "away": "A4",
+      "time": "16:40",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "G12",
+      "stage": "group",
+      "group": "B",
+      "home": "B3",
+      "away": "B4",
+      "time": "16:55",
+      "date": "6月24日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "sf1",
+      "stage": "sf1",
+      "group": null,
+      "home": null,
+      "away": null,
+      "label": "半决赛1 A组第1 vs B组第2",
+      "time": "09:30",
+      "date": "6月25日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "sf2",
+      "stage": "sf2",
+      "group": null,
+      "home": null,
+      "away": null,
+      "label": "半决赛2 B组第1 vs A组第2",
+      "time": "09:45",
+      "date": "6月25日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "3rd",
+      "stage": "3rd",
+      "group": null,
+      "home": null,
+      "away": null,
+      "label": "三四名决赛",
+      "time": "10:15",
+      "date": "6月25日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    },
+    {
+      "id": "final",
+      "stage": "final",
+      "group": null,
+      "home": null,
+      "away": null,
+      "label": "决赛",
+      "time": "10:45",
+      "date": "6月25日",
+      "status": "pending",
+      "penalties": [],
+      "result": null
+    }
+  ],
+  "active_match": null,
+  "active_round": 0,
+  "active_side": "home",
+  "standings": {
+    "A1": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    },
+    "A2": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    },
+    "A3": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    },
+    "A4": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    },
+    "B1": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    },
+    "B2": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    },
+    "B3": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    },
+    "B4": {
+      "played": 0,
+      "wins": 0,
+      "losses": 0,
+      "points": 0,
+      "goals_for": 0,
+      "goals_against": 0,
+      "on_target": 0,
+      "celebrations": 0,
+      "celebration_score": 0,
+      "saves": 0
+    }
+  },
+  "last_updated": "2026-06-24T09:54:49.233203"
+}

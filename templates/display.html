@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>大屏展示 — 机器人点球大赛</title>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:#0a0a1a;color:#eee;overflow:hidden;height:100vh}
+.screen{display:none;width:100%;height:calc(100vh - 44px)}
+.screen.active{display:flex;flex-direction:column}
+
+/* ── SCHEDULE ── */
+#s-schedule{background:linear-gradient(135deg,#0a0a1a 0%,#0f1a3a 100%)}
+.sched-header{padding:24px 48px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.sched-header h1{font-size:38px;font-weight:900;letter-spacing:2px}
+.sched-header h1 span{color:#e94560}
+.sched-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:10px 48px 20px;overflow:hidden;min-height:0}
+.sched-group{background:rgba(255,255,255,.04);border-radius:12px;padding:20px;border:1px solid rgba(233,69,96,.3);overflow-y:auto}
+.sg-title{font-size:22px;font-weight:bold;color:#e94560;margin-bottom:14px;text-transform:uppercase;letter-spacing:2px}
+.sg-match{display:grid;grid-template-columns:90px 1fr 70px 1fr 60px;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.sg-match:last-child{border:none}
+.sg-time{font-size:15px;color:#888}
+.sg-team{font-size:17px;font-weight:bold}
+.sg-team.home{text-align:right}
+.sg-team.away{text-align:left}
+.sg-score{text-align:center;font-size:20px;font-weight:900}
+.sg-score.done{color:#4ade80}
+.sg-score.active{color:#e94560}
+.sg-score.pending{color:#333}
+.sg-match.done-row .sg-team{color:#888}
+.sg-match.active-row{background:rgba(233,69,96,.1);border-radius:6px;padding-left:8px;padding-right:8px}
+
+/* ── LIVE ── */
+#s-live{background:#0a0a1a}
+.live-top{padding:16px 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1a1a3a;flex-shrink:0}
+.live-label{font-size:16px;color:#e94560;text-transform:uppercase;letter-spacing:2px}
+.live-body{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 48px;gap:30px}
+.live-team{text-align:center}
+.live-team .lt-name{font-size:28px;font-weight:900;line-height:1.2}
+.live-team .lt-name-en{font-size:15px;color:#aaa;margin-top:6px;line-height:1.3}
+.live-team .lt-robot{font-size:14px;color:#666;margin-top:8px}
+.live-center{text-align:center}
+.live-score{font-size:96px;font-weight:900;color:#e94560;line-height:1;letter-spacing:4px}
+.live-round{font-size:20px;color:#aaa;margin-top:8px}
+.penalty-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid #555}
+.dot.goal{background:#4ade80;border-color:#4ade80}
+.dot.miss{background:#ef4444;border-color:#ef4444}
+.dot.pending{background:transparent;border-color:#555}
+.live-bottom{padding:14px 48px;display:grid;grid-template-columns:1fr 1fr;gap:20px;background:rgba(255,255,255,.03);flex-shrink:0}
+.detail-row{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:4px 0}
+.detail-label{color:#888}
+.detail-val{font-weight:bold}
+
+/* ── STANDINGS ── */
+#s-standings{background:linear-gradient(135deg,#0a0a1a 0%,#0f1a3a 100%)}
+.st-header{padding:24px 48px 12px;text-align:center;flex-shrink:0}
+.st-header h1{font-size:34px;font-weight:900;color:#e94560;letter-spacing:2px}
+.st-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 48px 20px;overflow:hidden;min-height:0}
+.st-group{background:rgba(255,255,255,.04);border-radius:12px;padding:20px;border:1px solid rgba(233,69,96,.2);overflow-y:auto}
+.st-g-title{font-size:20px;color:#e94560;margin-bottom:12px;text-transform:uppercase;letter-spacing:2px}
+.st-row{display:grid;grid-template-columns:32px 1fr 44px 44px 44px 70px 60px;gap:4px;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:16px}
+.st-row.hdr{font-size:13px;color:#666;border-bottom:1px solid #333}
+.st-row .rank{text-align:center;font-weight:bold}
+.st-row .pts{color:#e94560;font-weight:bold;font-size:22px;text-align:center}
+.st-row.top2{background:rgba(74,222,128,.06);border-radius:4px}
+.qualify-badge{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4ade80;margin-right:4px}
+
+/* ── PODIUM ── */
+.podium-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 48px 60px;gap:20px}
+.podium-row{display:flex;gap:40px;align-items:flex-end;justify-content:center}
+.podium-place{display:flex;flex-direction:column;align-items:center;gap:14px}
+.podium-medal{font-size:70px;line-height:1}
+.podium-block{border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#fff;width:260px}
+.podium-block.gold{background:linear-gradient(180deg,#f59e0b,#b45309);height:150px}
+.podium-block.silver{background:linear-gradient(180deg,#9ca3af,#4b5563);height:110px}
+.podium-block.bronze{background:linear-gradient(180deg,#cd7c3a,#7c3a1e);height:80px}
+.podium-name{text-align:center;max-width:260px}
+.podium-name .zh{font-size:20px;font-weight:bold;line-height:1.4}
+.podium-name .en{font-size:13px;color:#aaa;margin-top:5px;line-height:1.4}
+.podium-robot{font-size:13px;color:#555;margin-top:5px}
+
+/* ── AWARDS ── */
+#s-awards{background:linear-gradient(135deg,#0a0a1a 0%,#0f1a3a 100%);overflow-y:auto}
+.aw-header{padding:24px 48px 12px;text-align:center;flex-shrink:0}
+.aw-header h1{font-size:34px;font-weight:900;color:#e94560;letter-spacing:2px}
+.aw-body{padding:10px 48px 60px;display:flex;flex-direction:column;gap:20px}
+.aw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.aw-card{background:rgba(255,255,255,.04);border-radius:12px;padding:24px;border:1px solid rgba(233,69,96,.2)}
+.aw-card h2{font-size:15px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.aw-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.aw-item:last-child{border:none}
+.aw-medal{font-size:26px;width:34px;text-align:center}
+.aw-name{font-size:16px;font-weight:bold;flex:1}
+.aw-val{font-size:20px;color:#e94560;font-weight:900}
+.aw-table-wrap{background:rgba(255,255,255,.04);border-radius:12px;padding:24px;border:1px solid rgba(233,69,96,.2)}
+.aw-table-wrap h2{font-size:15px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.aw-table{width:100%;border-collapse:collapse}
+.aw-table th{font-size:13px;color:#666;padding:7px 10px;text-align:center;border-bottom:1px solid #333}
+.aw-table td{padding:10px;font-size:15px;text-align:center;border-bottom:1px solid rgba(255,255,255,.06);color:#eee}
+.aw-table td:first-child{text-align:left;font-weight:bold}
+.aw-highlight{color:#e94560;font-weight:bold}
+
+/* ── NAV ── */
+.nav-bar{position:fixed;bottom:0;left:0;right:0;display:flex;background:#050510;border-top:1px solid #222;z-index:100;height:44px}
+.nav-btn{flex:1;padding:0;background:transparent;border:none;color:#666;cursor:pointer;font-size:14px;font-family:inherit;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{background:#e94560;color:#fff}
+
+/* ── MISC ── */
+.live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e94560;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+</style>
+</head>
+<body>
+
+<!-- Screen 1: Schedule -->
+<div class="screen active" id="s-schedule">
+  <div class="sched-header">
+    <h1>🤖 机器人<span>点球大赛</span> · 赛程表</h1>
+    <div id="sched-subtitle" style="font-size:16px;color:#aaa"></div>
+  </div>
+  <div class="sched-body" id="sched-body"></div>
+</div>
+
+<!-- Screen 2: Live Match -->
+<div class="screen" id="s-live">
+  <div class="live-top">
+    <div><span class="live-dot"></span><span class="live-label" id="live-stage-label">实时比赛</span></div>
+    <div style="font-size:14px;color:#555" id="live-time"></div>
+  </div>
+  <div class="live-body" id="live-body">
+    <div class="live-team" id="live-home"></div>
+    <div class="live-center" id="live-center"></div>
+    <div class="live-team" id="live-away"></div>
+  </div>
+  <div class="live-bottom" id="live-bottom"></div>
+</div>
+
+<!-- Screen 3: Standings -->
+<div class="screen" id="s-standings">
+  <div class="st-header"><h1>实时积分榜</h1></div>
+  <div class="st-body" id="st-body"></div>
+</div>
+
+<!-- Screen 4: Awards -->
+<div class="screen" id="s-awards">
+  <div class="aw-header"><h1>🏆 技术统计与奖项</h1></div>
+  <div class="aw-body" id="aw-body"></div>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="navClick('s-schedule',this)">赛程表</button>
+  <button class="nav-btn" onclick="navClick('s-live',this)">实时比赛</button>
+  <button class="nav-btn" onclick="navClick('s-standings',this)">积分榜</button>
+  <button class="nav-btn" onclick="navClick('s-awards',this)">技术统计</button>
+</div>
+
+<script>
+const socket = io();
+let state = null;
+let currentScreen = 's-schedule';
+
+socket.on('state_update', s => { state = s; renderAll(); });
+
+async function init() {
+  const r = await fetch('/api/state');
+  state = await r.json();
+  renderAll();
+}
+
+const SCREENS = ['s-schedule','s-live','s-standings','s-awards'];
+let autoRotate = true;
+
+function showScreen(id, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  currentScreen = id;
+}
+
+function navClick(id, btn) {
+  showScreen(id, btn);
+  autoRotate = false;
+  clearTimeout(window._resumeTimer);
+  window._resumeTimer = setTimeout(() => { autoRotate = true; }, 30000);
+}
+
+setInterval(() => {
+  if (!autoRotate) return;
+  const idx = SCREENS.indexOf(currentScreen);
+  const next = SCREENS[(idx + 1) % SCREENS.length];
+  const nextBtn = document.querySelector(`.nav-btn:nth-child(${SCREENS.indexOf(next) + 1})`);
+  showScreen(next, nextBtn);
+}, 10000);
+
+function teamName(tid) {
+  if (!tid || !state) return tid || '待定';
+  return state.teams[tid]?.name_zh || tid;
+}
+function teamNameEn(tid) {
+  if (!tid || !state) return tid || 'TBD';
+  return state.teams[tid]?.name_en || tid;
+}
+function teamNameBi(tid, zhSize='16px', enSize='12px') {
+  if (!tid || !state) return `<span style="font-size:${zhSize};font-weight:bold">待定</span>`;
+  const t = state.teams[tid];
+  if (!t) return tid;
+  return `<span style="font-size:${zhSize};font-weight:bold;display:block;line-height:1.3">${t.name_zh}</span>
+          <span style="font-size:${enSize};color:#aaa;display:block;line-height:1.4;margin-top:2px">${t.name_en}</span>`;
+}
+
+function renderAll() {
+  if (!state) return;
+  renderSchedule();
+  renderLive();
+  renderStandings();
+  renderAwards();
+}
+
+// ── SCHEDULE ──
+function renderSchedule() {
+  if (state.phase === 'setup') {
+    document.getElementById('sched-body').innerHTML = '<div style="color:#555;text-align:center;padding:80px;font-size:24px">分组设置中，赛程尚未生成</div>';
+    return;
+  }
+  const groups = {A: [], B: []};
+  state.matches.filter(m=>m.stage==='group').forEach(m => groups[m.group].push(m));
+  const knock = state.matches.filter(m=>m.stage!=='group');
+  let html = '';
+  for (const [g, matches] of Object.entries(groups)) {
+    html += `<div class="sched-group"><div class="sg-title">Group ${g} 组</div>`;
+    matches.forEach(m => {
+      const isDone = m.status==='done';
+      const isActive = state.active_match===m.id;
+      const hs = isDone||isActive ? m.penalties.filter(p=>p.side==='home'&&p.goal).length : null;
+      const as_ = isDone||isActive ? m.penalties.filter(p=>p.side==='away'&&p.goal).length : null;
+      const scoreStr = hs!==null ? `${hs}:${as_}` : 'vs';
+      const scoreCls = isDone?'done':isActive?'active':'pending';
+      html += `<div class="sg-match ${isDone?'done-row':isActive?'active-row':''}">
+        <span class="sg-time">${m.time}</span>
+        <span class="sg-team home" style="text-align:right">${teamNameBi(m.home,'15px','11px')}</span>
+        <span class="sg-score ${scoreCls}">${scoreStr}</span>
+        <span class="sg-team away">${teamNameBi(m.away,'15px','11px')}</span>
+        <span style="font-size:13px;color:#555">${isActive?'🔴':isDone?'✓':''}</span>
+      </div>`;
+    });
+    html += '</div>';
+  }
+  html += `<div class="sched-group" style="grid-column:1/-1"><div class="sg-title">淘汰赛 / Knockout</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px">`;
+  knock.forEach(m => {
+    const isDone = m.status==='done';
+    const isActive = state.active_match===m.id;
+    const hs = isDone||isActive ? m.penalties.filter(p=>p.side==='home'&&p.goal).length : null;
+    const as_ = isDone||isActive ? m.penalties.filter(p=>p.side==='away'&&p.goal).length : null;
+    html += `<div style="text-align:center;padding:14px;background:rgba(255,255,255,.04);border-radius:10px;${isActive?'border:1px solid #e94560':''}">
+      <div style="font-size:13px;color:#888;margin-bottom:10px">${m.label||m.id} · ${m.time}</div>
+      <div>${teamNameBi(m.home,'15px','11px')}</div>
+      <div style="font-size:24px;font-weight:900;color:${isDone?'#4ade80':isActive?'#e94560':'#333'};margin:8px 0">${hs!==null?`${hs}:${as_}`:'vs'}</div>
+      <div>${teamNameBi(m.away,'15px','11px')}</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  document.getElementById('sched-body').innerHTML = html;
+}
+
+// ── LIVE ──
+function renderLive() {
+  if (state.phase === 'setup') return;
+  const mid = state.active_match;
+  const m = mid ? state.matches.find(x=>x.id===mid) : state.matches.slice().reverse().find(x=>x.status==='done');
+  if (!m) {
+    document.getElementById('live-body').innerHTML = '<div style="text-align:center;color:#555;font-size:28px;padding:60px">暂无进行中的比赛</div>';
+    return;
+  }
+  const pens = m.penalties;
+  const hs = pens.filter(p=>p.side==='home'&&p.goal).length;
+  const as_ = pens.filter(p=>p.side==='away'&&p.goal).length;
+  function dots(side) {
+    let d = '';
+    for (let r=1; r<=Math.max(5,state.active_round||0); r++) {
+      const p = pens.find(x=>x.side===side&&x.round===r);
+      d += `<div class="dot ${p?(p.goal?'goal':'miss'):'pending'}"></div>`;
+    }
+    return d;
+  }
+  document.getElementById('live-home').innerHTML = `
+    <div class="lt-name">${teamName(m.home)}</div>
+    <div class="lt-name-en">${teamNameEn(m.home)}</div>
+    <div class="lt-robot">${state.teams[m.home]?.robot||''}</div>
+    <div class="penalty-dots">${dots('home')}</div>`;
+  document.getElementById('live-center').innerHTML = `
+    <div class="live-score">${hs}<span style="color:#333;font-size:60px"> : </span>${as_}</div>
+    <div class="live-round">${mid?`第${state.active_round}轮 / Round ${state.active_round} · ${state.active_side==='home'?teamName(m.home):teamName(m.away)}射门`:m.status==='done'?'✓ 比赛结束 / Match Over':''}</div>`;
+  document.getElementById('live-away').innerHTML = `
+    <div class="lt-name">${teamName(m.away)}</div>
+    <div class="lt-name-en">${teamNameEn(m.away)}</div>
+    <div class="lt-robot">${state.teams[m.away]?.robot||''}</div>
+    <div class="penalty-dots">${dots('away')}</div>`;
+  const hot = pens.filter(p=>p.side==='home'&&p.on_target).length;
+  const aot = pens.filter(p=>p.side==='away'&&p.on_target).length;
+  const hc  = pens.filter(p=>p.side==='home'&&p.celebration).length;
+  const ac  = pens.filter(p=>p.side==='away'&&p.celebration).length;
+  document.getElementById('live-bottom').innerHTML = `
+    <div>
+      <div class="detail-row"><span class="detail-label">射正 On Target</span><span class="detail-val">${hot}</span></div>
+      <div class="detail-row"><span class="detail-label">庆祝 Celebrations</span><span class="detail-val">${hc}</span></div>
+    </div>
+    <div>
+      <div class="detail-row"><span class="detail-label">射正 On Target</span><span class="detail-val">${aot}</span></div>
+      <div class="detail-row"><span class="detail-label">庆祝 Celebrations</span><span class="detail-val">${ac}</span></div>
+    </div>`;
+}
+
+// ── STANDINGS ──
+function renderStandings() {
+  if (state.phase === 'setup') {
+    document.getElementById('st-body').innerHTML = '<div style="color:#555;text-align:center;padding:80px;font-size:24px">分组设置中</div>';
+    document.querySelector('#s-standings .st-header h1').textContent = '实时积分榜';
+    return;
+  }
+  const finalMatch = (state.matches||[]).find(m => m.id === 'final');
+  const thirdMatch = (state.matches||[]).find(m => m.id === '3rd');
+  const tournamentOver = finalMatch?.status === 'done' && thirdMatch?.status === 'done';
+  if (tournamentOver) { renderPodium(finalMatch, thirdMatch); return; }
+
+  document.querySelector('#s-standings .st-header h1').textContent = '实时积分榜 / Standings';
+  const stBody = document.getElementById('st-body');
+  stBody.style.display = '';
+  stBody.style.alignItems = '';
+  stBody.style.justifyContent = '';
+  const st = state.standings || {};
+  let html = '';
+  for (const grp of ['A','B']) {
+    const members = Object.keys(state.teams).filter(t=>t.startsWith(grp)&&state.teams[t]);
+    const ranked = members.sort((a,b) => {
+      const sa=st[a]||{}, sb=st[b]||{};
+      if (sa.rank && sb.rank) return sa.rank - sb.rank;
+      return (sb.points||0)-(sa.points||0)
+        || ((sb.goals_for||0)-(sb.goals_against||0))-((sa.goals_for||0)-(sa.goals_against||0))
+        || (sb.goals_for||0)-(sa.goals_for||0);
+    });
+    html += `<div class="st-group"><div class="st-g-title">Group ${grp} 组</div>
+      <div class="st-row hdr"><span>#</span><span>队伍 / Team</span><span style="text-align:center">场</span><span style="text-align:center">胜</span><span style="text-align:center">负</span><span style="text-align:center">进/失</span><span style="text-align:center">积分</span></div>`;
+    ranked.forEach((tid,i) => {
+      const s=st[tid]||{}; const qual=i<2; const t=state.teams[tid]||{};
+      html += `<div class="st-row ${qual?'top2':''}">
+        <span class="rank" style="color:${qual?'#4ade80':'#555'}">${qual?'<span class="qualify-badge"></span>':''}${i+1}</span>
+        <span>
+          <span style="display:block;font-size:16px">${t.name_zh||tid}</span>
+          <span style="display:block;font-size:12px;color:#888;margin-top:2px">${t.name_en||''}</span>
+        </span>
+        <span style="text-align:center;color:#888">${s.played||0}</span>
+        <span style="text-align:center;color:#4ade80">${s.wins||0}</span>
+        <span style="text-align:center;color:#ef4444">${s.losses||0}</span>
+        <span style="text-align:center">${s.goals_for||0}:${s.goals_against||0}</span>
+        <span class="pts">${s.points||0}</span>
+      </div>`;
+    });
+    html += '</div>';
+  }
+  stBody.innerHTML = html;
+}
+
+function renderPodium(finalMatch, thirdMatch) {
+  document.querySelector('#s-standings .st-header h1').textContent = '🏆 最终排名 / Final Results';
+  const champion = finalMatch.result?.winner;
+  const runnerUp = finalMatch.result?.loser;
+  const third    = thirdMatch.result?.winner;
+  function teamCard(tid) {
+    const t = state.teams[tid]||{};
+    return `<div class="podium-name"><div class="zh">${t.name_zh||tid}</div><div class="en">${t.name_en||''}</div></div>
+            <div class="podium-robot">${t.robot||''}</div>`;
+  }
+  const stBody = document.getElementById('st-body');
+  stBody.style.display = 'flex';
+  stBody.style.alignItems = 'center';
+  stBody.style.justifyContent = 'center';
+  stBody.innerHTML = `
+    <div class="podium-screen">
+      <div class="podium-row">
+        <div class="podium-place"><span class="podium-medal">🥈</span><div class="podium-block silver">2nd</div>${teamCard(runnerUp)}</div>
+        <div class="podium-place"><span class="podium-medal">🥇</span><div class="podium-block gold">1st</div>${teamCard(champion)}</div>
+        <div class="podium-place"><span class="podium-medal">🥉</span><div class="podium-block bronze">3rd</div>${teamCard(third)}</div>
+      </div>
+    </div>`;
+}
+
+// ── AWARDS ──
+function renderAwards() {
+  const aw = state.awards || {};
+  if (!aw.golden_boot) {
+    document.getElementById('aw-body').innerHTML = '<div style="color:#555;text-align:center;padding:80px;font-size:24px">暂无统计数据</div>';
+    return;
+  }
+  const medals = ['🥇','🥈','🥉'];
+  function awardCard(title, items, unit) {
+    const rows = (items||[]).map((x,i) => {
+      const t = state.teams[x[0]]||{};
+      return `<div class="aw-item">
+        <span class="aw-medal">${medals[i]||''}</span>
+        <span class="aw-name">
+          <span style="display:block">${t.name_zh||x[0]}</span>
+          <span style="display:block;font-size:12px;color:#aaa;margin-top:2px">${t.name_en||''}</span>
+        </span>
+        <span class="aw-val">${x[1]} ${unit}</span>
+      </div>`;
+    }).join('');
+    return `<div class="aw-card"><h2>${title}</h2>${rows||'<div style="color:#555;padding:10px">暂无数据 / No data</div>'}</div>`;
+  }
+  const ts = aw.team_stats || {};
+  const tids = Object.keys(state.teams||{}).filter(t=>state.teams[t]);
+  const sorted = tids.sort((a,b)=>(ts[b]?.goals||0)-(ts[a]?.goals||0));
+  let tableRows = sorted.map(tid => {
+    const t=ts[tid]||{}; const s=(state.standings||{})[tid]||{}; const tm=state.teams[tid]||{};
+    return `<tr>
+      <td><span style="display:block">${tm.name_zh||tid}</span><span style="display:block;font-size:11px;color:#888;margin-top:1px">${tm.name_en||''}</span></td>
+      <td>${t.shots||0}</td>
+      <td class="${t.goals?'aw-highlight':''}">${t.goals||0}</td>
+      <td>${t.goal_rate||0}%</td>
+      <td>${t.on_target||0}</td>
+      <td>${t.on_target_rate||0}%</td>
+      <td>${s.saves||0}</td>
+      <td>${s.celebrations||0}</td>
+      <td>${s.celebration_score||0}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('aw-body').innerHTML = `
+    <div class="aw-grid">
+      ${awardCard('⚽ 金球奖 · 进球最多 / Golden Boot', aw.golden_boot, '球')}
+      ${awardCard('🧤 金手套 · 扑救最多 / Golden Glove', aw.golden_glove, '次')}
+      ${awardCard('🎉 最佳庆祝 / Best Celebration', aw.best_celebration, '分')}
+    </div>
+    <div class="aw-table-wrap">
+      <h2>各队技术统计 / Team Statistics</h2>
+      <table class="aw-table">
+        <tr><th>队伍/Team</th><th>射门</th><th>进球</th><th>进球率</th><th>射正</th><th>射正率</th><th>扑救</th><th>庆祝</th><th>庆祝分</th></tr>
+        ${tableRows}
+      </table>
+    </div>`;
+}
+
+init();
+</script>
+</body>
+</html>
